@@ -179,6 +179,14 @@ describe('SVG generation', () => {
     // one background rect + one rect per dark module
     assert.strictEqual(rects, ones + 1);
   });
+  it('scales viewBox width with module width', () => {
+    const modules = encodeModules('9780306406157');
+    const narrow = svgForModules(modules, { moduleWidth: 0.33, height: 60 });
+    const wide = svgForModules(modules, { moduleWidth: 2, height: 60 });
+    const narrowWidth = Number(narrow.match(/viewBox="0 0 ([0-9.]+) 60"/)[1]);
+    const wideWidth = Number(wide.match(/viewBox="0 0 ([0-9.]+) 60"/)[1]);
+    assert.ok(narrowWidth < wideWidth);
+  });
   it('omits text with --no-text equivalent', () => {
     const modules = encodeModules('9780306406157');
     const withText = svgForModules(modules);
