@@ -1,0 +1,26 @@
+{
+  "name": "isbn-barcode-generator",
+  "version": "1.0.0",
+  "description": "Offline CLI that validates ISBN-10/ISBN-13 checksums and generates printable EAN-13 barcode SVG from an ISBN",
+  "bin": {
+    "isbn-barcode": "bin/isbn-barcode.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "isbn",
+    "ean-13",
+    "barcode",
+    "svg",
+    "cli",
+    "kdp",
+    "publishing"
+  ],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT"
+}
